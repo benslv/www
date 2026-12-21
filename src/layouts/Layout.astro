@@ -1,9 +1,9 @@
 ---
+import "../styles.css";
+
 import { Font } from "astro:assets";
 
 import { Image } from "astro:assets";
-import GlobalCSS from "../components/GlobalCSS.astro";
-import Navigation from "../components/Navigation.astro";
 
 const { frontmatter: { title, image } = {} } = Astro.props;
 
@@ -47,40 +47,66 @@ if (image && !images[image])
 		/>
 		<meta name="apple-mobile-web-app-title" content="Ben Silverman" />
 		<link rel="manifest" href="/site.webmanifest" />
-		<Font cssVariable="--sn-pro" preload />
+		<Font cssVariable="--font-allo" preload />
 		<Font cssVariable="--jetbrains-mono" preload />
-		<GlobalCSS />
 	</head>
-	<body>
-		<div class="container">
-			<Navigation />
-			<main>
-				<article>
-					{image && (
-						<Image
-							id="featureImage"
-							src={images[image]()}
-							alt=""
-							height={250}
-						/>
-					)}
-					{title && <h1>{title}</h1>}
-					<slot />
-				</article>
-			</main>
-		</div>
+	<body class="container">
+		<header>
+			<a href="/" id="home-link" data-astro-prefetch>
+				<b>Ben Silverman</b>
+			</a>
+		</header>
+		<main>
+			<article>
+				{image && (
+					<Image
+						id="featureImage"
+						src={images[image]()}
+						alt=""
+						height={250}
+					/>
+				)}
+				{title && <h1>{title}</h1>}
+				<slot />
+			</article>
+		</main>
+		<br />
+		<hr />
+		<br />
+		<footer>
+			<nav>
+				<a href="/posts" data-astro-prefetch>
+					/posts
+				</a>
+				<a href="/now" data-astro-prefetch>
+					/now
+				</a>
+				<a href="/uses" data-astro-prefetch>
+					/uses
+				</a>
+			</nav>
+		</footer>
 	</body>
 </html>
 
 <style>
-	#featureImage {
-		margin: 0 auto;
-		margin-bottom: 2rem;
-	}
-
 	.container {
 		--gutter-width: 2rem;
 		width: min(var(--wrap-width), 100% - var(--gutter-width));
 		margin: 0 auto;
+	}
+
+	header {
+		margin: 1rem 0;
+
+		a {
+			text-decoration: none;
+		}
+	}
+
+	nav {
+		display: flex;
+		column-gap: 1rem;
+		flex-wrap: nowrap;
 	}
 </style>

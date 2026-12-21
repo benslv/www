@@ -4,7 +4,7 @@ import { defineCollection } from "astro:content";
 
 export const collections = {
 	posts: defineCollection({
-		loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
+		loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/posts" }),
 		schema: z.object({
 			title: z.string(),
 			date: z.date(),
@@ -13,7 +13,7 @@ export const collections = {
 		}),
 	}),
 	pages: defineCollection({
-		loader: glob({ pattern: "**/*.md", base: "./src/pages" }),
+		loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/pages" }),
 		schema: z.object({
 			title: z.string(),
 			image: z.string().optional(),
