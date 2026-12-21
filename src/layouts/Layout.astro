@@ -1,9 +1,8 @@
 ---
+import { Font, Image } from "astro:assets";
+
+import NavLink from "../components/NavLink.astro";
 import "../styles.css";
-
-import { Font } from "astro:assets";
-
-import { Image } from "astro:assets";
 
 const { frontmatter: { title, image } = {} } = Astro.props;
 
@@ -52,9 +51,14 @@ if (image && !images[image])
 	</head>
 	<body class="container">
 		<header>
-			<a href="/" id="home-link" data-astro-prefetch>
-				<b>Ben Silverman</b>
-			</a>
+			<nav>
+				🎷
+				<NavLink title="home" href="/" />
+				<span>/</span>
+				<NavLink title="posts" href="/posts" />
+				<span>/</span>
+				<NavLink title="now" href="/now" />
+			</nav>
 		</header>
 		<main>
 			<article>
@@ -70,22 +74,6 @@ if (image && !images[image])
 				<slot />
 			</article>
 		</main>
-		<br />
-		<hr />
-		<br />
-		<footer>
-			<nav>
-				<a href="/posts" data-astro-prefetch>
-					/posts
-				</a>
-				<a href="/now" data-astro-prefetch>
-					/now
-				</a>
-				<a href="/uses" data-astro-prefetch>
-					/uses
-				</a>
-			</nav>
-		</footer>
 	</body>
 </html>
 
@@ -97,10 +85,10 @@ if (image && !images[image])
 	}
 
 	header {
-		margin: 1rem 0;
+		margin: 2rem 0;
 
-		a {
-			text-decoration: none;
+		span {
+			color: var(--sage-8);
 		}
 	}
 

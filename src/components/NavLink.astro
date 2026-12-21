@@ -1,0 +1,24 @@
+---
+interface Props {
+	title: string;
+	href: string;
+}
+
+const { pathname } = Astro.url;
+
+const { title, href } = Astro.props;
+---
+
+<a
+	href={href}
+	aria-current={pathname === href ? "page" : "false"}
+	data-astro-prefetch
+>
+	{title}
+</a>
+
+<style>
+	a[aria-current="page"] {
+		color: var(--jade-12);
+	}
+</style>
