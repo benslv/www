@@ -5,7 +5,7 @@ import { Image } from "astro:assets";
 import GlobalCSS from "../components/GlobalCSS.astro";
 import Navigation from "../components/Navigation.astro";
 
-const { title, image } = Astro.props;
+const { frontmatter: { title, image } = {} } = Astro.props;
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
 	"/src/images/*.{jpeg,jpg,png,gif}",
@@ -30,7 +30,8 @@ if (image && !images[image])
 			data-goatcounter="https://bensilverman.goatcounter.com/count"
 			is:inline
 			async
-			src="//gc.zgo.at/count.js"></script>
+			src="//gc.zgo.at/count.js"
+		></script>
 		<link
 			rel="icon"
 			type="image/png"
@@ -55,16 +56,14 @@ if (image && !images[image])
 			<Navigation />
 			<main>
 				<article>
-					{
-						image && (
-							<Image
-								id="featureImage"
-								src={images[image]()}
-								alt=""
-								height={250}
-							/>
-						)
-					}
+					{image && (
+						<Image
+							id="featureImage"
+							src={images[image]()}
+							alt=""
+							height={250}
+						/>
+					)}
 					{title && <h1>{title}</h1>}
 					<slot />
 				</article>

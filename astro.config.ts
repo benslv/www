@@ -1,25 +1,15 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 
-import markdoc from "@astrojs/markdoc";
-import react from "@astrojs/react";
-import keystatic from "@keystatic/astro";
-
 import netlify from "@astrojs/netlify";
 
 import icon from "astro-icon";
 
 // https://astro.build/config
 export default defineConfig({
-	integrations: [react(), markdoc(), keystatic(), icon()],
+	integrations: [icon()],
 	site: "https://bensilverman.co.uk",
-	adapter: netlify({
-		devFeatures: {
-			edgeFunctions: false,
-			environmentVariables: true,
-			images: true,
-		},
-	}),
+	adapter: netlify(),
 	prefetch: true,
 	fonts: [
 		{

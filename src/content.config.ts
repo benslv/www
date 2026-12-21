@@ -13,7 +13,7 @@ export const collections = {
 		}),
 	}),
 	pages: defineCollection({
-		loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
+		loader: glob({ pattern: "**/*.md", base: "./src/pages" }),
 		schema: z.object({
 			title: z.string(),
 			image: z.string().optional(),

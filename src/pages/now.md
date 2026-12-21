@@ -1,8 +1,7 @@
 ---
-title: Now
+title: /now
+layout: ../layouts/Layout.astro
 ---
-
-# /now
 
 Still living in London, in the same flat. Crucially, though, I now live here with my girlfriend! We're taking over both bedrooms and I'm very much looking forward to seeing how we can use the space. I'm going to get to set up a bit more of a proper WFH space, too, which is going to be great.
 

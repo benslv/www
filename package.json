@@ -3,22 +3,17 @@
 	"type": "module",
 	"version": "0.0.1",
 	"scripts": {
-		"dev": "astro dev",
+		"dev": "netlify dev",
 		"dev-clean": "rm -rf node_modules/.astro && rm -rf .astro && pnpm run dev",
-		"start": "astro dev",
+		"start": "netlify dev",
 		"build": "astro check && astro build",
 		"preview": "astro preview",
 		"astro": "astro"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.12",
-		"@astrojs/markdoc": "^2.1.7",
-		"@astrojs/mdx": "^8.2.0",
 		"@astrojs/netlify": "^8.2.15",
-		"@astrojs/react": "^7.1.10",
 		"@astrojs/rss": "^4.0.20",
-		"@keystatic/astro": "^6.0.0",
-		"@keystatic/core": "^0.6.10",
 		"@netlify/functions": "^7.1.1",
 		"@radix-ui/colors": "^3.0.0",
 		"@types/react": "^19.3.4",
@@ -30,10 +25,5 @@
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"typescript": "^7.1.2"
-	},
-	"devDependencies": {
-		"@api-wrappers/tmdb-wrapper": "^3.0.0",
-		"csv-parse": "^7.0.3",
-		"dotenv": "^18.0.10"
 	}
 }

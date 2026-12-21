@@ -20,7 +20,12 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={post.data.title} image={post.data.image}>
+<Layout
+	frontmatter={{
+		title: post.data.title,
+		image: post.data.image,
+	}}
+>
 	<Content />
 </Layout>
 
