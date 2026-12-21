@@ -15,7 +15,7 @@ export const collections = {
 	pages: defineCollection({
 		loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/pages" }),
 		schema: z.object({
-			title: z.string(),
+			title: z.string().optional(),
 			image: z.string().optional(),
 		}),
 	}),

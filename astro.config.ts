@@ -22,7 +22,7 @@ export default defineConfig({
 				package: "allo-font",
 			},
 			weights: [400, 700],
-			styles: ["normal", "oblique"],
+			styles: ["normal", "italic"],
 			fallbacks: ["system-ui", "sans-serif"],
 		},
 		{
