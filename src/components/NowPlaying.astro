@@ -1,0 +1,55 @@
+---
+import { actions } from "astro:actions";
+import { undefined } from "astro:schema";
+
+const { data, error } = await Astro.callAction(
+	actions.getNowPlaying,
+	undefined,
+);
+---
+
+{!error && data?.isPlaying && (
+	<div>
+		<img src={data.item.image?.url} width="32px" height="32px" />
+		<span>
+			Listening to{" "}
+			<b>
+				<i>{data.item.title}</i>
+			</b>{" "}
+			by {data.item.artist.join(", ")}
+		</span>
+	</div>
+)}
+
+<style>
+	@keyframes spin {
+		0% {
+			transform: rotate(0deg);
+		}
+		100% {
+			transform: rotate(360deg);
+		}
+	}
+
+	div {
+		display: flex;
+		align-items: center;
+		column-gap: 0.5rem;
+
+		background-color: #191414;
+		color: white;
+
+		border: 5px solid #1ed760;
+
+		padding: 0.5rem;
+		margin: 0 -1rem;
+		margin-bottom: 1rem;
+
+		border-radius: 999px;
+	}
+
+	img {
+		border-radius: 50%;
+		animation: spin 4s infinite linear;
+	}
+</style>

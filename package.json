@@ -18,6 +18,7 @@
 		"@astrojs/rss": "^4.0.20",
 		"@netlify/functions": "^7.1.1",
 		"@radix-ui/colors": "^3.0.0",
+		"@spotify/web-api-ts-sdk": "^1.2.0",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"astro": "^7.5.2",
